@@ -1,25 +1,22 @@
 import streamlit as st
-from openai import OpenAI
+from groq import Groq
 import os
 
 st.set_page_config(page_title="AI Belief Reframer", page_icon="🧠", layout="centered")
 
 st.title("🧠 AI Belief Reframer (Sleight of Mouth NLP)")
-st.write("Enter any belief, and this app will use NLP Sleight of Mouth patterns to generate 14 thoughtful reframes using AI.")
+st.write("Enter any belief, and this app will use NLP Sleight of Mouth patterns to generate 14 thoughtful reframes using Groq's AI.")
 
 belief = st.text_area("💭 Enter your belief:", placeholder="e.g. I'm not confident enough to speak up at meetings")
 
-# If using Streamlit Secrets for API key
-if "OPENAI_API_KEY" in st.secrets:
-    api_key = st.secrets["OPENAI_API_KEY"]
-else:
-    api_key = st.text_input("🔑 Enter your OpenAI API key:", type="password")
+# Retrieve your Groq API key from Streamlit secrets
+api_key = st.secrets.get("GROQ_API_KEY")
 
-if st.button("✨ Generate Reframes") and belief:
-    if not api_key:
-        st.warning("Please enter your OpenAI API key first.")
-    else:
-        client = OpenAI(api_key=api_key)
+if not api_key:
+    st.warning("Please enter your Groq API key in the Streamlit secrets.")
+else:
+    if st.button("✨ Generate Reframes") and belief:
+        client = Groq(api_key=api_key)
         prompt = f"""
 You are an NLP expert and master of Sleight of Mouth patterns.
 Generate thoughtful, natural, belief-changing reframes for this belief:
@@ -31,7 +28,7 @@ Include the pattern name before each answer.
 """
         with st.spinner("Generating reframes..."):
             response = client.chat.completions.create(
-                model="gpt-4o-mini",
+                model="llama-3.3-70b-versatile",
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0.8,
                 max_tokens=800,
@@ -41,4 +38,4 @@ Include the pattern name before each answer.
         st.write(output)
         st.success("✅ Done! 14 reframes generated.")
 
-st.caption("Built with GPT + NLP Sleight of Mouth framework (Robert Dilts).")
+st.caption("Built with Groq's Llama 3.3-70B model and NLP Sleight of Mouth framework (Robert Dilts).")
