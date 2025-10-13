@@ -10,7 +10,12 @@ st.write("Enter any belief, and this app will use NLP Sleight of Mouth patterns 
 belief = st.text_area("💭 Enter your belief:", placeholder="e.g. I'm not confident enough to speak up at meetings")
 
 # Retrieve your Groq API key from Streamlit secrets
-api_key = st.secrets.get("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")
+import streamlit as st
+from groq import Groq
+
+api_key = st.secrets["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"]
+client = Groq(api_key=api_key)
+
 
 if not api_key:
     st.warning("Please enter your Groq API key in the Streamlit secrets.")
