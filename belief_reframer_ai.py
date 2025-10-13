@@ -2,24 +2,33 @@ import streamlit as st
 from groq import Groq
 
 # Page setup
-st.set_page_config(page_title="AI Belief Reframer", page_icon="🧠", layout="centered")
+st.set_page_config(page_title="AI Belief-Cause-Effect Reframer", page_icon="🧠", layout="centered")
 
-st.title("🧠 AI Belief Reframer (Sleight of Mouth NLP)")
+st.title("🧠 AI Belief-Cause-Effect Reframer")
 st.write(
-    "Enter any belief, and this app will use NLP Sleight of Mouth patterns to generate 14 thoughtful reframes using Groq's AI."
+    "Enter a belief, its cause, and the desired effect, and the app will generate 14 practical, coaching-style reframes using Sleight of Mouth patterns."
 )
 
-# Input belief
+# Input fields
 belief = st.text_area(
-    "💭 Enter your belief:",
-    placeholder="e.g. I’m not performing well enough at work"
+    "💭 Enter the belief:",
+    placeholder="e.g. I feel poor because I earn not enough"
 )
 
-# Get Groq API key from Streamlit secrets
+cause = st.text_area(
+    "⚡ Enter the cause of this belief:",
+    placeholder="e.g. my salary isn’t enough to cover my needs"
+)
+
+effect = st.text_area(
+    "🎯 Enter the desired effect or outcome:",
+    placeholder="e.g. feel rich and content regardless of income"
+)
+
+# Get Groq API key
 api_key = st.secrets["GROQ_API_KEY"]
 client = Groq(api_key=api_key)
 
-# List of 14 specific patterns
 patterns = [
     "Reality Strategy",
     "Model of the World",
@@ -37,18 +46,25 @@ patterns = [
     "Meta Frame"
 ]
 
-# Generate reframes
-if st.button("✨ Generate Reframes") and belief:
+if st.button("✨ Generate Reframes") and belief and cause and effect:
     prompt = f"""
-You are an NLP expert and master of Sleight of Mouth patterns.
-Generate **exactly 14 reframes** for this belief:
+You are an NLP coach. Generate exactly 14 practical, example-driven reframes for this belief:
 
 Belief: "{belief}"
+Cause: "{cause}"
+Effect: "{effect}"
 
-Use the following 14 patterns, **one reframe per pattern**, in this order:
+Use the following 14 Sleight of Mouth patterns, one reframe per pattern, in this order:
 {', '.join(patterns)}
 
-Include the pattern name first, then the reframe. Each reframe should be 1–2 sentences, in a warm coaching style.
+For each pattern, write a **short, concrete example** showing how the person could reframe the belief and cause to achieve the desired effect.  
+Incorporate cause-effect thinking and imaginative “3rd space” perspective where appropriate.  
+Do **not just explain the pattern**, make it warm, actionable, and relatable.
+
+Format:
+Pattern Name: Example reframe
+
+1–3 sentences per pattern.
 """
 
     with st.spinner("Generating reframes..."):
@@ -56,17 +72,17 @@ Include the pattern name first, then the reframe. Each reframe should be 1–2 s
             model="llama-3.3-70b-versatile",
             messages=[{"role": "user", "content": prompt}],
             temperature=0.8,
-            max_tokens=1200,
+            max_tokens=1600,
         )
 
     output = response.choices[0].message.content
 
-    # Display each pattern separately
     st.markdown("### 🪄 AI Sleight of Mouth Reframes")
     for line in output.split("\n"):
         if line.strip():
             st.write(line.strip())
 
-    st.success("✅ Done! 14 reframes generated.")
+    st.success("✅ Done! 14 practical reframes generated.")
 
-st.caption("Built with Groq's Llama 3.3-70B model and your custom Sleight of Mouth patterns.")
+st.caption("Built with Groq's Llama 3.3-70B model and practical Sleight of Mouth examples using belief, cause, and effect.")
+
