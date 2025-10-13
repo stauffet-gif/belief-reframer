@@ -1,28 +1,32 @@
 import streamlit as st
 from groq import Groq
 
-# Page setup
 st.set_page_config(page_title="AI Belief-Cause-Effect Reframer", page_icon="🧠", layout="centered")
 
 st.title("🧠 AI Belief-Cause-Effect Reframer")
 st.write(
-    "Enter a belief, its cause, and the desired effect, and the app will generate 14 practical, coaching-style reframes using Sleight of Mouth patterns."
+    "Step 1: Enter a belief.\n"
+    "Step 2: Enter what makes this belief true (evidence or cause).\n"
+    "Step 3: Enter the effects this belief has on your life.\n\n"
+    "The app will generate 14 practical Sleight of Mouth reframes considering all three inputs."
 )
 
-# Input fields
+# Step 1: Belief
 belief = st.text_area(
-    "💭 Enter the belief:",
-    placeholder="e.g. I feel poor because I earn not enough"
+    "💭 Step 1: Enter the belief:",
+    placeholder="e.g. I feel lazy"
 )
 
+# Step 2: Evidence / Cause
 cause = st.text_area(
-    "⚡ Enter the cause of this belief:",
-    placeholder="e.g. my salary isn’t enough to cover my needs"
+    "⚡ Step 2: How do you know this belief is true? (Evidence / Cause)",
+    placeholder="e.g. I procrastinate and miss deadlines"
 )
 
+# Step 3: Effects
 effect = st.text_area(
-    "🎯 Enter the desired effect or outcome:",
-    placeholder="e.g. feel rich and content regardless of income"
+    "🎯 Step 3: What effects does this belief have on your life?",
+    placeholder="e.g. I feel guilty and my productivity drops"
 )
 
 # Get Groq API key
@@ -48,16 +52,16 @@ patterns = [
 
 if st.button("✨ Generate Reframes") and belief and cause and effect:
     prompt = f"""
-You are an NLP coach. Generate exactly 14 practical, example-driven reframes for this belief:
+You are an NLP coach. Generate **exactly 14 practical, example-driven reframes** for this belief:
 
 Belief: "{belief}"
-Cause: "{cause}"
-Effect: "{effect}"
+Evidence/Cause: "{cause}"
+Effects: "{effect}"
 
 Use the following 14 Sleight of Mouth patterns, one reframe per pattern, in this order:
 {', '.join(patterns)}
 
-For each pattern, write a **short, concrete example** showing how the person could reframe the belief and cause to achieve the desired effect.  
+For each pattern, write a **short, concrete example** showing how the person could reframe the belief considering its cause and its effects on their life.  
 Incorporate cause-effect thinking and imaginative “3rd space” perspective where appropriate.  
 Do **not just explain the pattern**, make it warm, actionable, and relatable.
 
@@ -84,5 +88,4 @@ Pattern Name: Example reframe
 
     st.success("✅ Done! 14 practical reframes generated.")
 
-st.caption("Built with Groq's Llama 3.3-70B model and practical Sleight of Mouth examples using belief, cause, and effect.")
-
+st.caption("Built with Groq's Llama 3.3-70B model and practical Sleight of Mouth examples using belief, cause, and effects.")
