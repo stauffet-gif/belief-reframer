@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emotional Ladder Check-in</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🌤️ Emotional Ladder Check-in</h1>
+      <p class="small">A gentle Abraham Hicks-inspired emotional guidance companion.</p>
+
+      <section class="card">
+        <h2>Reminders</h2>
+        <p class="small">Enable scheduled and/or random reminders. Keep this page open for browser notifications.</p>
+        <button id="notify-permission" class="btn secondary">Enable Notifications</button>
+
+        <label><input id="schedule-enabled" type="checkbox" /> Scheduled reminders</label>
+        <label>Times (comma-separated HH:MM)</label>
+        <input id="schedule-times" placeholder="09:00,14:00,20:00" />
+
+        <label><input id="random-enabled" type="checkbox" /> Random reminders</label>
+        <label>Random window start</label>
+        <input id="random-start" type="time" />
+        <label>Random window end</label>
+        <input id="random-end" type="time" />
+        <label>Random reminders per day</label>
+        <input id="random-count" type="number" min="1" max="12" />
+
+        <button id="save-reminders" class="btn primary">Save Reminder Settings</button>
+      </section>
+
+      <section class="card" id="checkin-card">
+        <h2>How are you feeling right now?</h2>
+        <p class="small">Select your current emotional level (top = highest).</p>
+        <div id="ladder" class="ladder"></div>
+      </section>
+
+      <section class="card hidden" id="exercise-card">
+        <h2 id="exercise-title">Exercise</h2>
+        <p id="exercise-meta" class="small"></p>
+        <ol id="exercise-steps"></ol>
+        <button id="done-exercise" class="btn success">Done</button>
+        <button id="another-exercise" class="btn secondary">Give me another exercise</button>
+      </section>
+
+      <section class="card hidden" id="post-card">
+        <h2>How do you feel now?</h2>
+        <p id="post-message" class="small"></p>
+        <div class="progress"><div id="progress-bar"></div></div>
+        <div id="post-ladder" class="ladder"></div>
+        <button id="end-session" class="btn secondary">End session</button>
+      </section>
+
+      <section class="card hidden" id="close-card">
+        <h2>Session complete</h2>
+        <p id="close-text"></p>
+        <button id="new-session" class="btn primary">Start a new check-in</button>
+      </section>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
